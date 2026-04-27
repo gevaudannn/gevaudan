@@ -12,114 +12,125 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { background: #080808; font-family: 'Inter', sans-serif; color: #777; line-height: 1.4; -webkit-font-smoothing: antialiased; letter-spacing: 0.02em; -webkit-tap-highlight-color: transparent; min-height: 100vh; }
+    body { background: #080808; font-family: 'Inter', sans-serif; color: #777; line-height: 1.4; -webkit-font-smoothing: antialiased; letter-spacing: 0.02em; -webkit-tap-highlight-color: transparent; }
     a { text-decoration: none; color: inherit; }
-    .container { width: 100%; max-width: 1400px; margin: 0 auto; padding: 0 1rem; }
-    
-    .announcement-bar { background: #0d0d0d; text-align: center; padding: 0.4rem; font-size: 0.5rem; text-transform: uppercase; letter-spacing: 0.2em; color: #555; border-bottom: 1px solid #141414; display: none; }
+    .container { width: 100%; max-width: 1400px; margin: 0 auto; padding: 0 1.2rem; }
+
+    /* Announcement */
+    .announcement-bar { background: #0d0d0d; text-align: center; padding: 0.5rem; font-size: 0.55rem; text-transform: uppercase; letter-spacing: 0.2em; color: #555; border-bottom: 1px solid #141414; display: none; }
     .announcement-bar.show { display: block; }
 
-    .site-header { display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: #080808; border-bottom: 1px solid #141414; position: sticky; top: 0; z-index: 100; }
-    .brand { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 500; letter-spacing: 0.3em; color: #888; text-transform: uppercase; }
-    
-    .mobile-menu-btn { display: flex; flex-direction: column; gap: 4px; background: none; border: none; cursor: pointer; padding: 0.5rem; z-index: 101; }
+    /* Header */
+    .site-header { display: flex; justify-content: center; align-items: center; padding: 1.2rem 1.2rem; background: #080808; border-bottom: 1px solid #141414; position: sticky; top: 0; z-index: 100; position: relative; }
+    .brand { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 500; letter-spacing: 0.3em; color: #888; text-transform: uppercase; cursor: pointer; }
+    .mobile-menu-btn { display: flex; flex-direction: column; gap: 4px; background: none; border: none; cursor: pointer; padding: 0.5rem; z-index: 101; position: absolute; right: 1.2rem; }
     .mobile-menu-btn span { width: 20px; height: 1.5px; background: #777; display: block; transition: all 0.3s; }
     .mobile-menu-btn.active span:nth-child(1) { transform: rotate(45deg) translate(4px, 4px); }
     .mobile-menu-btn.active span:nth-child(2) { opacity: 0; }
     .mobile-menu-btn.active span:nth-child(3) { transform: rotate(-45deg) translate(4px, -4px); }
 
-    .mobile-menu { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background: rgba(8,8,8,0.98); z-index: 99; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2rem; opacity: 0; visibility: hidden; transition: all 0.3s; }
+    /* Mobile Menu */
+    .mobile-menu { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100dvh; background: rgba(8,8,8,0.97); z-index: 99; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2.5rem; opacity: 0; visibility: hidden; transition: all 0.3s ease; }
     .mobile-menu.active { opacity: 1; visibility: visible; }
-    .mobile-menu a { font-size: 1.2rem; text-transform: uppercase; letter-spacing: 0.3em; color: #888; transition: color 0.3s; cursor: pointer; }
+    .mobile-menu a { font-size: 1.3rem; text-transform: uppercase; letter-spacing: 0.3em; color: #888; cursor: pointer; transition: color 0.2s; font-family: 'Cormorant Garamond', serif; }
     .mobile-menu a:active { color: #ccc; }
-    .mobile-locale { display: flex; gap: 1rem; margin-top: 2rem; }
-    .mobile-locale select { background: #111; color: #888; border: 1px solid #222; padding: 0.5rem; font-size: 0.7rem; text-transform: uppercase; font-family: 'Inter', sans-serif; border-radius: 0; -webkit-appearance: none; }
+    .mobile-locale { display: flex; gap: 1rem; margin-top: 1.5rem; }
+    .mobile-locale select { background: #0d0d0d; color: #888; border: 1px solid #1a1a1a; padding: 0.6rem 1rem; font-size: 0.6rem; text-transform: uppercase; font-family: 'Inter', sans-serif; letter-spacing: 0.1em; -webkit-appearance: none; border-radius: 0; }
 
-    .page { display: none; }
+    /* Pages */
+    .page { display: none; animation: fadeIn 0.3s ease; }
     .page.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
-    .video-hero { width: 100%; height: 50vh; position: relative; overflow: hidden; background: #050505; margin-bottom: 2px; }
+    /* Hero Video */
+    .video-hero { width: 100%; height: 55vh; position: relative; overflow: hidden; background: #050505; margin-bottom: 2px; }
     .video-hero video { position: absolute; top: 50%; left: 50%; min-width: 100%; min-height: 100%; transform: translate(-50%, -50%); object-fit: cover; filter: grayscale(100%) brightness(0.35) contrast(1.3); }
     .video-overlay-1 { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.4); z-index: 1; pointer-events: none; }
-    .video-overlay-2 { position: absolute; bottom: 0; left: 0; width: 100%; height: 55%; background: linear-gradient(to top, #080808 0%, transparent 100%); z-index: 2; pointer-events: none; }
-    .video-overlay-3 { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(ellipse at center, transparent 35%, rgba(8,8,8,0.7) 100%); z-index: 3; pointer-events: none; }
+    .video-overlay-2 { position: absolute; bottom: 0; left: 0; width: 100%; height: 50%; background: linear-gradient(to top, #080808 0%, transparent 100%); z-index: 2; pointer-events: none; }
+    .video-overlay-3 { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(ellipse at center, transparent 30%, rgba(8,8,8,0.7) 100%); z-index: 3; pointer-events: none; }
 
-    .section { padding: 2rem 0; }
+    /* Sections */
+    .section { padding: 3rem 0; }
+    .section-header { margin-bottom: 2rem; padding-bottom: 0.8rem; border-bottom: 1px solid #141414; }
+    .section-title { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 500; color: #888; letter-spacing: 0.06em; }
+
+    /* Category Grid */
     .category-grid { display: flex; flex-direction: column; gap: 2px; background: #141414; }
     .category-card { aspect-ratio: 16/9; cursor: pointer; position: relative; overflow: hidden; background-size: cover; background-position: center; background-repeat: no-repeat; display: flex; flex-direction: column; align-items: center; justify-content: center; background-color: #080808; }
-    .category-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(ellipse at center, transparent 20%, rgba(8,8,8,0.5) 60%, rgba(8,8,8,0.9) 100%), linear-gradient(to top, rgba(8,8,8,0.8) 0%, transparent 40%); z-index: 1; }
-    .category-card::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.35); z-index: 2; }
-    .category-card:active::before { opacity: 0.6; } .category-card:active::after { opacity: 0.1; }
+    .category-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(ellipse at center, transparent 20%, rgba(8,8,8,0.5) 60%, rgba(8,8,8,0.9) 100%), linear-gradient(to top, rgba(8,8,8,0.8) 0%, transparent 40%); z-index: 1; transition: opacity 0.4s; }
+    .category-card::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.4); z-index: 2; transition: opacity 0.4s; }
+    .category-card:active::before { opacity: 0.5; }
+    .category-card:active::after { opacity: 0.05; }
     .category-jackets { background-image: url('https://www.veyroze.com/cdn/shop/collections/IMG_0580.jpg?v=1766711223&width=535'); }
     .category-boots { background-image: url('https://www.veyroze.com/cdn/shop/collections/IMG_0584.jpg?v=1766711390&width=535'); }
     .category-jeans { background-image: url('https://www.veyroze.com/cdn/shop/collections/IMG_0528.jpg?v=1766711074&width=535'); }
     .category-name { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 500; color: #999; letter-spacing: 0.12em; position: relative; z-index: 3; }
     .category-arrow { font-size: 0.7rem; color: #555; margin-top: 0.8rem; position: relative; z-index: 3; letter-spacing: 0.1em; }
 
+    /* Info Section */
     .info-section { padding: 2rem 0; border-top: 1px solid #141414; }
-    .info-grid { display: flex; flex-direction: column; gap: 1.5rem; }
-    .info-block h4 { font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.2em; color: #666; margin-bottom: 0.5rem; font-weight: 500; }
-    .info-block p { font-size: 0.7rem; color: #555; line-height: 1.6; }
+    .info-grid { display: flex; flex-direction: column; gap: 1.8rem; }
+    .info-block h4 { font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.2em; color: #666; margin-bottom: 0.6rem; font-weight: 500; }
+    .info-block p { font-size: 0.7rem; color: #555; line-height: 1.7; }
+    .info-block a { font-size: 0.65rem; color: #777; border-bottom: 1px solid #333; padding-bottom: 0.15rem; cursor: pointer; }
 
-    .footer { padding: 2rem 1rem; display: flex; flex-direction: column; gap: 1rem; text-align: center; font-size: 0.6rem; color: #444; border-top: 1px solid #141414; }
+    /* Shop */
+    .category-filters { display: flex; gap: 1.2rem; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid #141414; overflow-x: auto; }
+    .filter-link { font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.2em; color: #555; background: none; border: none; cursor: pointer; font-family: 'Inter', sans-serif; white-space: nowrap; padding-bottom: 0.3rem; }
+    .filter-link.active { color: #999; border-bottom: 1px solid #555; }
+    .product-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; background: #141414; }
+    .product-card { background: #0c0c0c; cursor: pointer; transition: background 0.2s; }
+    .product-card:active { background: #111; }
+    .product-img { aspect-ratio: 3/4; overflow: hidden; background: #0a0a0a; }
+    .product-img img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.55) contrast(1.1); }
+    .product-info { padding: 0.8rem; }
+    .product-name { font-size: 0.75rem; color: #999; margin-bottom: 0.2rem; }
+    .product-price { font-size: 0.65rem; color: #555; }
+
+    /* Product Page */
+    .product-layout { display: flex; flex-direction: column; gap: 2rem; }
+    .product-gallery { aspect-ratio: 3/4; background: #0a0a0a; overflow: hidden; }
+    .product-gallery img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.6) contrast(1.1); }
+    .product-title { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; color: #999; letter-spacing: 0.05em; margin-bottom: 0.4rem; }
+    .product-price-large { font-size: 0.85rem; color: #666; margin-bottom: 1.5rem; }
+    .size-selector { margin-bottom: 1.5rem; }
+    .size-label { font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.2em; color: #666; margin-bottom: 0.6rem; }
+    .size-options { display: flex; gap: 0.4rem; }
+    .size-btn { padding: 0.6rem 1.2rem; font-size: 0.65rem; background: none; border: 1px solid #2a2a2a; color: #777; cursor: pointer; font-family: 'Inter', sans-serif; text-transform: uppercase; transition: all 0.2s; }
+    .size-btn:active, .size-btn.selected { border-color: #666; color: #aaa; background: #0d0d0d; }
+    .add-to-cart { display: inline-block; padding: 0.9rem 2.2rem; font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.2em; background: none; border: 1px solid #333; color: #999; cursor: pointer; font-family: 'Inter', sans-serif; transition: all 0.2s; }
+    .add-to-cart:active { background: #0d0d0d; border-color: #666; }
+
+    /* About */
+    .about-content { display: flex; flex-direction: column; gap: 1.5rem; }
+    .about-text p { font-size: 0.8rem; color: #666; line-height: 1.8; margin-bottom: 1rem; }
+    .about-text .highlight { color: #888; }
+    .about-divider { width: 30px; height: 1px; background: #2a2a2a; margin: 1.5rem 0; }
+    .about-image { width: 100%; aspect-ratio: 16/9; background: #0a0a0a; overflow: hidden; }
+    .about-image img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%) brightness(0.5) contrast(1.2); }
+    .about-details { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #141414; }
+    .detail-block h4 { font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.2em; color: #666; margin-bottom: 0.4rem; }
+    .detail-block p { font-size: 0.7rem; color: #555; line-height: 1.6; }
+
+    /* Empty States */
+    .empty-state { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 60vh; text-align: center; }
+    .empty-title { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; color: #555; letter-spacing: 0.06em; margin-bottom: 1rem; }
+    .continue-link { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.2em; color: #777; border-bottom: 1px solid #333; padding-bottom: 0.2rem; cursor: pointer; }
+
+    /* Page Title */
+    .page-title { font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: #888; letter-spacing: 0.06em; margin-bottom: 1rem; }
+    .page-subtitle { font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.3em; color: #555; margin-bottom: 2rem; }
+
+    /* Footer */
+    .footer { padding: 2.5rem 1.2rem; display: flex; flex-direction: column; gap: 1.2rem; text-align: center; font-size: 0.6rem; color: #444; border-top: 1px solid #141414; }
     .footer-brand { font-family: 'Cormorant Garamond', serif; font-size: 1rem; letter-spacing: 0.25em; color: #666; }
     .footer-links { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; }
     .footer-links a { color: #555; cursor: pointer; }
-
-    /* About page styles */
-    .about-content { display: flex; flex-direction: column; gap: 2rem; }
-    .about-text p { font-size: 0.8rem; color: #666; line-height: 1.8; margin-bottom: 1rem; }
-    .about-text .highlight { color: #888; }
-    .about-divider { width: 30px; height: 1px; background: #333; margin: 1.5rem 0; }
-    .about-image { width: 100%; aspect-ratio: 4/3; background: #0a0a0a; overflow: hidden; }
-    .about-image img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%) brightness(0.6) contrast(1.2); }
-    .about-details { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #141414; }
-    .detail-block h4 { font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.2em; color: #666; margin-bottom: 0.5rem; }
-    .detail-block p { font-size: 0.7rem; color: #555; line-height: 1.6; }
-
-    /* Shop page styles */
-    .category-filters { display: flex; gap: 1rem; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid #141414; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-    .filter-link { font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.2em; color: #555; background: none; border: none; cursor: pointer; font-family: 'Inter', sans-serif; white-space: nowrap; }
-    .filter-link.active { color: #999; }
-    .product-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; background: #141414; }
-    .product-card { background: #0c0c0c; cursor: pointer; }
-    .product-card:active { background: #111; }
-    .product-img { aspect-ratio: 3/4; overflow: hidden; }
-    .product-img img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.6) contrast(1.1); }
-    .product-info { padding: 0.8rem; }
-    .product-name { font-size: 0.7rem; color: #999; margin-bottom: 0.2rem; }
-    .product-price { font-size: 0.6rem; color: #555; }
-
-    /* Product page */
-    .product-layout { display: flex; flex-direction: column; gap: 2rem; }
-    .product-gallery { aspect-ratio: 3/4; background: #0a0a0a; overflow: hidden; }
-    .product-gallery img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.7) contrast(1.1); }
-    .product-details { display: flex; flex-direction: column; }
-    .product-title { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; color: #999; letter-spacing: 0.06em; margin-bottom: 0.5rem; }
-    .product-price { font-size: 0.8rem; color: #666; margin-bottom: 1.5rem; }
-    .size-selector { margin-bottom: 1.5rem; }
-    .size-label { font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.2em; color: #666; margin-bottom: 0.5rem; }
-    .size-options { display: flex; gap: 0.5rem; }
-    .size-btn { padding: 0.6rem 1.2rem; font-size: 0.65rem; background: none; border: 1px solid #333; color: #777; cursor: pointer; font-family: 'Inter', sans-serif; text-transform: uppercase; }
-    .size-btn:active { border-color: #666; color: #aaa; }
-    .add-to-cart { display: inline-block; padding: 0.9rem 2rem; font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.2em; background: none; border: 1px solid #444; color: #999; cursor: pointer; font-family: 'Inter', sans-serif; width: fit-content; }
-    .add-to-cart:active { background: #111; }
-
-    /* Cart, Lookbook, etc */
-    .empty-state { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 60vh; text-align: center; }
-    .empty-title { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; color: #555; letter-spacing: 0.08em; margin-bottom: 1rem; }
-    .continue-link { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.2em; color: #777; border-bottom: 1px solid #333; padding-bottom: 0.2rem; cursor: pointer; }
-
-    .page-title { font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: #888; letter-spacing: 0.08em; margin-bottom: 1.5rem; }
-    .page-subtitle { font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.3em; color: #555; margin-bottom: 2rem; }
-
-    .contact-info p { font-size: 0.8rem; color: #666; margin-bottom: 0.8rem; line-height: 1.6; }
   </style>
 </head>
 <body>
   <div class="announcement-bar" id="announcementBar"></div>
 
-  <!-- Header -->
   <header class="site-header">
     <span class="brand" onclick="navigateTo('home')">GEVAUDAN</span>
     <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
@@ -127,31 +138,19 @@
     </button>
   </header>
 
-  <!-- Mobile Menu -->
   <nav class="mobile-menu" id="mobileMenu">
+    <a onclick="navigateTo('home')">Home</a>
     <a onclick="navigateTo('shop')">Shop</a>
     <a onclick="navigateTo('about')">About</a>
     <a onclick="navigateTo('lookbook')">Lookbook</a>
     <a onclick="navigateTo('cart')">Cart</a>
     <div class="mobile-locale">
-      <select id="mobileCurrency">
-        <option value="EUR">EUR €</option>
-        <option value="USD">USD $</option>
-        <option value="GBP">GBP £</option>
-        <option value="JPY">JPY ¥</option>
-      </select>
-      <select id="mobileLanguage">
-        <option value="EN">English</option>
-        <option value="DE">Deutsch</option>
-        <option value="FR">Français</option>
-        <option value="ES">Español</option>
-        <option value="IT">Italiano</option>
-        <option value="JP">日本語</option>
-      </select>
+      <select id="mobileCurrency"><option value="EUR">EUR €</option><option value="USD">USD $</option><option value="GBP">GBP £</option><option value="JPY">JPY ¥</option></select>
+      <select id="mobileLanguage"><option value="EN">EN</option><option value="DE">DE</option><option value="FR">FR</option><option value="ES">ES</option><option value="IT">IT</option><option value="JP">JP</option></select>
     </div>
   </nav>
 
-  <!-- PAGE: Home -->
+  <!-- HOME PAGE -->
   <main class="page active" id="page-home">
     <div class="video-hero">
       <video autoplay loop muted playsinline preload="auto" webkit-playsinline>
@@ -163,15 +162,15 @@
     </div>
     <section class="section container">
       <div class="category-grid">
-        <div class="category-card category-jackets" onclick="navigateTo('shop', 'jackets')">
+        <div class="category-card category-jackets" onclick="navigateTo('shop','jackets')">
           <span class="category-name">Jackets</span>
           <span class="category-arrow">Shop →</span>
         </div>
-        <div class="category-card category-boots" onclick="navigateTo('shop', 'boots')">
+        <div class="category-card category-boots" onclick="navigateTo('shop','boots')">
           <span class="category-name">Boots</span>
           <span class="category-arrow">Shop →</span>
         </div>
-        <div class="category-card category-jeans" onclick="navigateTo('shop', 'jeans')">
+        <div class="category-card category-jeans" onclick="navigateTo('shop','jeans')">
           <span class="category-name">Jeans</span>
           <span class="category-arrow">Shop →</span>
         </div>
@@ -180,54 +179,44 @@
     <section class="container">
       <div class="info-section">
         <div class="info-grid">
-          <div class="info-block"><h4>Sizing</h4><p>Each product lists exact measurements. Compare with a piece you already own.</p></div>
-          <div class="info-block"><h4>Shipping</h4><p>Free shipping over €300. EU: 2-4 days. Worldwide: 5-10 days.</p></div>
-          <div class="info-block"><h4>Returns</h4><p>14-day return window. Items must be unworn.</p></div>
+          <div class="info-block"><h4>Sizing</h4><p>Each product lists exact measurements. Compare with a piece you already own. Cuts run slightly oversized.</p></div>
+          <div class="info-block"><h4>Shipping</h4><p>Free shipping over €300. EU: 2-4 days. Worldwide: 5-10 days. Discreet packaging.</p></div>
+          <div class="info-block"><h4>Returns</h4><p>14-day return window. Items must be unworn. <a onclick="navigateTo('returns')">Returns portal →</a></p></div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- PAGE: Shop -->
+  <!-- SHOP PAGE -->
   <main class="page" id="page-shop">
     <section class="section container">
-      <h1 class="page-title">Shop All</h1>
+      <div class="section-header"><h1 class="section-title">Shop All</h1></div>
       <div class="category-filters">
         <button class="filter-link active" onclick="filterShop('all', this)">All</button>
         <button class="filter-link" onclick="filterShop('jackets', this)">Jackets</button>
         <button class="filter-link" onclick="filterShop('boots', this)">Boots</button>
         <button class="filter-link" onclick="filterShop('jeans', this)">Jeans</button>
       </div>
-      <div class="product-grid" id="productGrid">
-        <!-- Products populated by JS -->
-      </div>
+      <div class="product-grid" id="productGrid"></div>
     </section>
   </main>
 
-  <!-- PAGE: Product -->
+  <!-- PRODUCT PAGE -->
   <main class="page" id="page-product">
     <section class="section container">
       <div class="product-layout">
         <div class="product-gallery"><img src="https://www.veyroze.com/cdn/shop/collections/IMG_0580.jpg?v=1766711223&width=535" alt="Product" id="productImage"></div>
-        <div class="product-details">
+        <div>
           <h1 class="product-title" id="productTitle">Leather Jacket</h1>
-          <p class="product-price" id="productPrice">€890</p>
-          <div class="size-selector">
-            <p class="size-label">Size</p>
-            <div class="size-options">
-              <button class="size-btn">S</button>
-              <button class="size-btn">M</button>
-              <button class="size-btn">L</button>
-              <button class="size-btn">XL</button>
-            </div>
-          </div>
+          <p class="product-price-large" id="productPriceLarge">€890</p>
+          <div class="size-selector"><p class="size-label">Size</p><div class="size-options"><button class="size-btn">S</button><button class="size-btn">M</button><button class="size-btn">L</button><button class="size-btn">XL</button></div></div>
           <button class="add-to-cart" onclick="addToCart()">Add to Cart</button>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- PAGE: About -->
+  <!-- ABOUT PAGE -->
   <main class="page" id="page-about">
     <section class="section container">
       <h1 class="page-title">About</h1>
@@ -238,71 +227,47 @@
           <p>Each garment is cut with precision from heavyweight fabrics — Italian leather, Japanese selvedge denim, Scottish wool.</p>
           <div class="about-divider"></div>
           <p>We work with small family-owned ateliers across Europe. Every piece is made in batches of 50 or fewer.</p>
+          <p>No advertising. No influencers. You found us or you didn't.</p>
         </div>
         <div class="about-image"><img src="https://images.unsplash.com/photo-1488161628813-04466f872be2?q=80&w=1964&auto=format&fit=crop" alt="Atelier"></div>
         <div class="about-details">
           <div class="detail-block"><h4>Production</h4><p>Limited runs of 50 pieces max. Made in Portugal, Italy, and Scotland.</p></div>
           <div class="detail-block"><h4>Materials</h4><p>Italian vegetable-tanned leather. Japanese raw denim. Scottish-spun wool.</p></div>
-          <div class="detail-block"><h4>Shipping</h4><p>Worldwide delivery. Free on orders over €300.</p></div>
+          <div class="detail-block"><h4>Shipping</h4><p>Worldwide delivery. Free on orders over €300. Discreet packaging.</p></div>
           <div class="detail-block"><h4>Contact</h4><p>info@gevaudan.com</p></div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- PAGE: Lookbook -->
+  <!-- LOOKBOOK -->
   <main class="page" id="page-lookbook">
-    <section class="section container">
-      <div class="empty-state">
-        <p class="empty-title">Lookbook</p>
-        <p style="color:#555;font-size:0.7rem;">Coming Soon</p>
-      </div>
-    </section>
+    <section class="section container"><div class="empty-state"><p class="empty-title">Lookbook</p><p style="color:#555;font-size:0.7rem;">Coming Soon</p></div></section>
   </main>
 
-  <!-- PAGE: Cart -->
+  <!-- CART -->
   <main class="page" id="page-cart">
-    <section class="section container">
-      <div class="empty-state">
-        <p class="empty-title">Your cart is empty</p>
-        <span class="continue-link" onclick="navigateTo('shop')">Continue Shopping →</span>
-      </div>
-    </section>
+    <section class="section container"><div class="empty-state"><p class="empty-title">Your cart is empty</p><span class="continue-link" onclick="navigateTo('shop')">Continue Shopping →</span></div></section>
   </main>
 
-  <!-- PAGE: Contact -->
+  <!-- CONTACT -->
   <main class="page" id="page-contact">
-    <section class="section container">
-      <h1 class="page-title">Contact</h1>
-      <div class="contact-info">
-        <p>info@gevaudan.com</p>
-        <p>Response within 24 hours.</p>
-      </div>
-    </section>
+    <section class="section container"><h1 class="page-title">Contact</h1><p style="color:#666;font-size:0.8rem;">info@gevaudan.com<br>Response within 24 hours.</p></section>
   </main>
 
-  <!-- PAGE: Privacy -->
+  <!-- PRIVACY -->
   <main class="page" id="page-privacy">
-    <section class="section container">
-      <h1 class="page-title">Privacy</h1>
-      <p style="color:#666;font-size:0.8rem;">We collect minimal data necessary to process your order. No tracking. No third-party sharing.</p>
-    </section>
+    <section class="section container"><h1 class="page-title">Privacy</h1><p style="color:#666;font-size:0.8rem;">We collect minimal data necessary to process your order. No tracking. No third-party sharing.</p></section>
   </main>
 
-  <!-- PAGE: Terms -->
+  <!-- TERMS -->
   <main class="page" id="page-terms">
-    <section class="section container">
-      <h1 class="page-title">Terms</h1>
-      <p style="color:#666;font-size:0.8rem;">By placing an order you agree to our terms. All sales final after 14 days.</p>
-    </section>
+    <section class="section container"><h1 class="page-title">Terms</h1><p style="color:#666;font-size:0.8rem;">By placing an order you agree to our terms. All sales final after 14 days.</p></section>
   </main>
 
-  <!-- PAGE: Returns -->
+  <!-- RETURNS -->
   <main class="page" id="page-returns">
-    <section class="section container">
-      <h1 class="page-title">Returns</h1>
-      <p style="color:#666;font-size:0.8rem;">14-day return window. Items must be unworn. Use our returns portal or contact info@gevaudan.com.</p>
-    </section>
+    <section class="section container"><h1 class="page-title">Returns</h1><p style="color:#666;font-size:0.8rem;">14-day return window. Items must be unworn in original condition. Contact info@gevaudan.com to initiate.</p></section>
   </main>
 
   <footer class="footer">
@@ -317,57 +282,38 @@
   </footer>
 
   <script>
-    // Products data
     const products = [
       { name: 'Leather Jacket', price: 890, category: 'jackets', image: 'https://www.veyroze.com/cdn/shop/collections/IMG_0580.jpg?v=1766711223&width=535' },
       { name: 'Wool Overcoat', price: 720, category: 'jackets', image: 'https://www.veyroze.com/cdn/shop/collections/IMG_0580.jpg?v=1766711223&width=535' },
       { name: 'Chelsea Boot', price: 480, category: 'boots', image: 'https://www.veyroze.com/cdn/shop/collections/IMG_0584.jpg?v=1766711390&width=535' },
       { name: 'Combat Boot', price: 520, category: 'boots', image: 'https://www.veyroze.com/cdn/shop/collections/IMG_0584.jpg?v=1766711390&width=535' },
       { name: 'Raw Denim', price: 280, category: 'jeans', image: 'https://www.veyroze.com/cdn/shop/collections/IMG_0528.jpg?v=1766711074&width=535' },
-      { name: 'Black Selvedge', price: 310, category: 'jeans', image: 'https://www.veyroze.com/cdn/shop/collections/IMG_0528.jpg?v=1766711074&width=535' },
+      { name: 'Black Selvedge', price: 310, category: 'jeans', image: 'https://www.veyroze.com/cdn/shop/collections/IMG_0528.jpg?v=1766711074&width=535' }
     ];
 
-    let currentPage = 'home';
     let currentFilter = 'all';
+    let cartCount = 0;
 
-    // Navigation
     function navigateTo(page, filter) {
-      // Hide all pages
       document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-      // Show target page
-      const targetPage = document.getElementById('page-' + page);
-      if (targetPage) {
-        targetPage.classList.add('active');
-        currentPage = page;
-      }
-      // Close mobile menu
+      const target = document.getElementById('page-' + page);
+      if (target) target.classList.add('active');
+      
       document.getElementById('mobileMenu').classList.remove('active');
       document.getElementById('mobileMenuBtn').classList.remove('active');
       document.body.style.overflow = '';
-      // Scroll to top
       window.scrollTo(0, 0);
-      // Handle shop filters
+
       if (page === 'shop') {
         currentFilter = filter || 'all';
         renderProducts(currentFilter);
-        // Update filter buttons
-        document.querySelectorAll('.filter-link').forEach(btn => {
-          btn.classList.remove('active');
-          if (btn.textContent.toLowerCase() === (filter || 'all')) btn.classList.add('active');
+        document.querySelectorAll('.filter-link').forEach(b => {
+          b.classList.remove('active');
+          if (b.textContent.toLowerCase() === (filter || 'all')) b.classList.add('active');
         });
-      }
-      // Handle product page
-      if (page === 'product' && filter) {
-        const product = products.find(p => p.name.toLowerCase().includes(filter));
-        if (product) {
-          document.getElementById('productTitle').textContent = product.name;
-          document.getElementById('productPrice').textContent = '€' + product.price;
-          document.getElementById('productImage').src = product.image;
-        }
       }
     }
 
-    // Shop filters
     function filterShop(category, btn) {
       currentFilter = category;
       document.querySelectorAll('.filter-link').forEach(b => b.classList.remove('active'));
@@ -375,49 +321,43 @@
       renderProducts(category);
     }
 
-    // Render products
     function renderProducts(filter) {
       const grid = document.getElementById('productGrid');
       const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
-      grid.innerHTML = filtered.map(p => `
-        <div class="product-card" onclick="openProduct('${p.name.toLowerCase().replace(/ /g, '-')}')">
+      grid.innerHTML = filtered.map((p, i) => `
+        <div class="product-card" onclick="openProduct(${i}, '${filter}')">
           <div class="product-img"><img src="${p.image}" alt="${p.name}"></div>
-          <div class="product-info">
-            <p class="product-name">${p.name}</p>
-            <p class="product-price">€${p.price}</p>
-          </div>
+          <div class="product-info"><p class="product-name">${p.name}</p><p class="product-price">€${p.price}</p></div>
         </div>
       `).join('');
     }
 
-    // Open product
-    function openProduct(slug) {
-      const product = products.find(p => p.name.toLowerCase().replace(/ /g, '-') === slug);
+    function openProduct(index, filter) {
+      const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
+      const product = filtered[index];
       if (product) {
         document.getElementById('productTitle').textContent = product.name;
-        document.getElementById('productPrice').textContent = '€' + product.price;
+        document.getElementById('productPriceLarge').textContent = '€' + product.price;
         document.getElementById('productImage').src = product.image;
         navigateTo('product');
       }
     }
 
-    // Add to cart (simple)
     function addToCart() {
+      cartCount++;
       const bar = document.getElementById('announcementBar');
-      bar.textContent = 'Added to cart';
+      bar.textContent = 'Added to cart (' + cartCount + ')';
       bar.classList.add('show');
       setTimeout(() => bar.classList.remove('show'), 2000);
-      navigateTo('cart');
     }
 
     // Mobile menu
-    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-    const mobileMenu = document.getElementById('mobileMenu');
-    
-    mobileMenuBtn.addEventListener('click', () => {
-      mobileMenuBtn.classList.toggle('active');
-      mobileMenu.classList.toggle('active');
-      document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
+    const btn = document.getElementById('mobileMenuBtn');
+    const menu = document.getElementById('mobileMenu');
+    btn.addEventListener('click', () => {
+      btn.classList.toggle('active');
+      menu.classList.toggle('active');
+      document.body.style.overflow = menu.classList.contains('active') ? 'hidden' : '';
     });
 
     // Video loop
@@ -428,40 +368,21 @@
     }
 
     // Locale
-    const savedCurrency = localStorage.getItem('gevaudan_currency') || 'EUR';
-    const savedLanguage = localStorage.getItem('gevaudan_language') || 'EN';
-    document.getElementById('mobileCurrency').value = savedCurrency;
-    document.getElementById('mobileLanguage').value = savedLanguage;
-    
-    document.getElementById('mobileCurrency').addEventListener('change', function() {
-      localStorage.setItem('gevaudan_currency', this.value);
-    });
-    document.getElementById('mobileLanguage').addEventListener('change', function() {
-      localStorage.setItem('gevaudan_language', this.value);
-    });
+    document.getElementById('mobileCurrency').value = localStorage.getItem('gevaudan_currency') || 'EUR';
+    document.getElementById('mobileLanguage').value = localStorage.getItem('gevaudan_language') || 'EN';
+    document.getElementById('mobileCurrency').addEventListener('change', function() { localStorage.setItem('gevaudan_currency', this.value); });
+    document.getElementById('mobileLanguage').addEventListener('change', function() { localStorage.setItem('gevaudan_language', this.value); });
 
-    // Handle back button
-    window.addEventListener('popstate', (e) => {
-      if (e.state && e.state.page) {
-        navigateTo(e.state.page, e.state.filter);
-      }
-    });
-
-    // Update history on navigation
-    const originalNavigate = navigateTo;
-    navigateTo = function(page, filter) {
-      originalNavigate(page, filter);
-      history.pushState({ page, filter }, '', '#' + page);
-    };
-
-    // Load initial page from hash
-    const hash = window.location.hash.replace('#', '');
-    if (hash && document.getElementById('page-' + hash)) {
-      navigateTo(hash);
-    }
-
-    // Initialize shop
+    // Init
     renderProducts('all');
+
+    // Size selector
+    document.querySelectorAll('.size-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        this.parentElement.querySelectorAll('.size-btn').forEach(b => b.classList.remove('selected'));
+        this.classList.add('selected');
+      });
+    });
   </script>
 </body>
 </html>
